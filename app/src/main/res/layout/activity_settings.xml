@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:layoutDirection="rtl"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="8dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="رجوع"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            style="@style/Text.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="الإعدادات" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- profile -->
+            <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/Text.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="البيئة المعزولة" />
+                    <TextView android:id="@+id/tvProfileState" style="@style/Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnSetup" style="@style/Button.Quiet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="تفعيل البيئة" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- apps -->
+            <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/Text.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="التطبيقات" />
+                    <TextView android:id="@+id/tvAppCount" style="@style/Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnInstall" style="@style/Button.Quiet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="تثبيت APK جوه البيئة" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- frozen apps -->
+            <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/Text.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تطبيقات مجمّدة" />
+                    <TextView android:id="@+id/tvFrozenEmpty" style="@style/Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="مفيش تطبيقات مجمّدة." />
+                    <LinearLayout android:id="@+id/frozenContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- vpn -->
+            <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/Text.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VPN" />
+                    <TextView android:id="@+id/tvVpnState" style="@style/Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+                    <LinearLayout android:id="@+id/vpnContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnVpnImport" style="@style/Button.Quiet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="استيراد ملف WireGuard" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnVpnSettings" style="@style/Button.Quiet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Kill Switch من إعدادات النظام" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- lock -->
+            <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/Text.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="قفل التطبيق" />
+                    <TextView android:id="@+id/tvLockState" style="@style/Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnLock" style="@style/Button.Quiet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="تعيين رمز" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- danger -->
+            <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/Text.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مسح البيئة" />
+                    <TextView style="@style/Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="بيمسح كل التطبيقات والبيانات اللي جوه البيئة. حاجاتك الشخصية مش هتتأثر." />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnWipe" style="@style/Button.Danger" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="مسح كل حاجة جوه البيئة" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- about -->
+            <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/Text.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="عن التطبيق" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="المطور: محمد بدر" android:textColor="@color/text" android:textSize="14sp" />
+                    <LinearLayout android:id="@+id/rowPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_phone" android:contentDescription="@null" />
+                        <TextView android:id="@+id/tvPhone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="01040982518" android:textColor="@color/accent" android:textSize="14sp" />
+                    </LinearLayout>
+                    <TextView style="@style/Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="مفيش تتبع ولا جمع بيانات. كل حاجة بتشتغل على الجهاز." />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

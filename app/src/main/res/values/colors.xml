@@ -1,0 +1,14 @@
+<resources>
+    <color name="bg">#0E1116</color>
+    <color name="surface">#161A20</color>
+    <color name="surface_high">#1D232B</color>
+    <color name="stroke">#252C35</color>
+    <color name="text">#E7EBF0</color>
+    <color name="text_dim">#9AA5B1</color>
+    <color name="accent">#A8C7FA</color>
+    <color name="on_accent">#0B1220</color>
+    <color name="danger">#F2B8B5</color>
+    <color name="wallpaper_top">#18202B</color>
+    <color name="wallpaper_bottom">#0A0D11</color>
+    <color name="icon_bg">#121A22</color>
+</resources>
