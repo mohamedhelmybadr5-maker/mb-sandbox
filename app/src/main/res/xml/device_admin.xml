@@ -1,0 +1,6 @@
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only the policy the app actually uses: wiping the work profile. -->
+    <uses-policies>
+        <wipe-data />
+    </uses-policies>
+</device-admin>
